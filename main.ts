@@ -47,6 +47,11 @@ if (LINE.trim().length === 0) {
 if (LINE.endsWith("\n")) {
   fail("line must not end with a newline");
 }
+// One line means one line: reject any newline or control character embedded
+// inside the text, not just a trailing newline.
+if (/[\r\n\x00-\x1F\x7F]/.test(LINE)) {
+  fail("line must not contain newlines or control characters");
+}
 // Exactly one sentence: a single terminal period, no other sentence-ending
 // punctuation anywhere in the text.
 const terminators = LINE.match(/[.!?]/g) ?? [];
